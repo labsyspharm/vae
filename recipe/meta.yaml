@@ -45,7 +45,9 @@ requirements:
     # data handling
     - natsort
     - pandas
+    - scipy<1.14
     - pyarrow
+    - libcxx<17
     - pyyaml
     - dask
     - ome-types
