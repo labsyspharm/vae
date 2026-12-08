@@ -75,15 +75,10 @@ def parseArgs():
 
 def getDataName(path):
     '''
-    Get input data file name
+    Get input data file name without extension (cross-platform)
     '''
-    
-    # get filename from end of input path
-    fileName = path.split('/')[-1]
 
-    # get data name by removing extension from file name
-    dataName = fileName[:fileName.rfind('.')] 
-    return dataName
+    return os.path.splitext(os.path.basename(path))[0]
 
 
 def writePatches(adata):
@@ -102,7 +97,7 @@ def writePatches(adata):
     if args.method:
         patches[METHOD] = SCANPY
 
-    patches.to_csv(f'{output}/{patches_file}', index=False)
+    patches.to_csv(os.path.join(output, patches_file), index=False)
 
 
 def writeClusters(adata):
@@ -125,7 +120,7 @@ def writeClusters(adata):
     if args.method:
         clusters[METHOD] = SCANPY
 
-    clusters.to_csv(f'{output}/{clusters_file}')
+    clusters.to_csv(os.path.join(output, clusters_file), index=False)
 
 
 def getMax(df):
