@@ -47,7 +47,7 @@ requirements:
     - pandas
     - scipy<1.14
     - pyarrow
-    - libcxx<17
+    - libcxx<17  # [osx]
     - pyyaml
     - dask
     - ome-types
