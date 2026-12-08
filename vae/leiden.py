@@ -1,8 +1,17 @@
 import os
+import platform
 import argparse
 import pandas as pd
 import scanpy as sc
 import anndata as ad
+
+# igraph has a known bug when run on Windows
+# use 'leidenalg' backend instead
+system = platform.system()
+if system == 'Windows':
+    flavor = 'leidenalg'
+else:
+    flavor = 'igraph'
 
 
 def parseArgs():
@@ -180,7 +189,7 @@ def leidenCluster(input_file):
         adata, n_neighbors=args.neighbors, n_pcs=50, use_rep='X')
     # run leidan clustering. default resolution is 1.0
     sc.tl.leiden(
-        adata, key_added=LEIDEN, resolution=args.resolution, flavor="igraph", 
+        adata, key_added=LEIDEN, resolution=args.resolution, flavor=flavor, 
         n_iterations=2, directed=False) 
     print("Finished leiden clustering")
     
